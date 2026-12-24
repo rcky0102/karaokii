@@ -1,0 +1,102 @@
+﻿@{
+    ViewData["Title"] = "Karaoke";
+}
+
+<div class="bg-karaoke-stage animate-gradient-shift min-h-screen">
+    <div class="karaoke-spotlight left animate-sweep-left"></div>
+    <div class="karaoke-spotlight right animate-sweep-right"></div>
+
+    <section class="relative z-10 px-4 pb-16 pt-16 text-center sm:px-6 lg:px-8">
+        <div class="mx-auto max-w-5xl">
+            <div class="inline-flex items-center gap-2 rounded-full border border-white/35 bg-gradient-to-r from-neon-cyan/30 to-neon-pink/40 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.18em] text-white shadow-[0_0_28px_rgba(255,46,178,0.35)]">
+                <span class="h-2 w-2 rounded-full bg-neon-cyan shadow-[0_0_10px_#00f5d4]"></span>
+                Live Stage · Mic Is On
+            </div>
+
+            <div class="mx-auto mt-8 grid h-20 w-20 animate-float place-items-center rounded-full bg-gradient-to-br from-neon-cyan via-violet-500 to-neon-pink shadow-[0_0_0_8px_rgba(255,255,255,0.08),0_14px_45px_rgba(255,46,178,0.55)]">
+                <svg class="h-10 w-10 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="2" width="6" height="12" rx="3" />
+                    <path d="M5 10a7 7 0 0 0 14 0" />
+                    <path d="M12 17v5" />
+                    <path d="M8 22h8" />
+                </svg>
+            </div>
+
+            <h1 class="text-gradient-title animate-shimmer mt-4 text-6xl font-black leading-none tracking-tight sm:text-7xl lg:text-8xl">Karaoke Night</h1>
+            <p class="mx-auto mt-5 max-w-2xl text-base text-fuchsia-50/95 drop-shadow-[0_2px_14px_rgba(10,4,28,0.6)] sm:text-xl">
+                Grab the mic, pick your anthem, and turn the room into your own spotlight stage.
+            </p>
+
+            <p class="mt-8 text-xl font-extrabold tracking-wide sm:text-2xl" aria-label="Sing along">
+                <span class="text-gradient-sung">Sing it loud,</span> <span class="text-gradient-sung">sing it clear</span> <span class="text-white/50">...your turn next!</span>
+            </p>
+
+            <form class="mx-auto mt-8 flex max-w-xl flex-col gap-2 rounded-3xl border border-white/35 bg-white/15 p-2 shadow-[0_16px_40px_rgba(12,4,32,0.35)] backdrop-blur-xl sm:flex-row sm:rounded-full" role="search">
+                <input class="min-w-0 flex-1 rounded-full bg-transparent px-4 py-2.5 text-center text-white placeholder:text-white/75 focus:outline-none sm:text-left" type="search" placeholder="Search for your favorite song or artist..." aria-label="Search songs" />
+                <button class="rounded-full bg-gradient-to-r from-neon-cyan to-neon-gold px-6 py-2.5 font-bold text-stage-950 shadow-[0_6px_20px_rgba(0,245,212,0.35)] transition duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_26px_rgba(0,245,212,0.5)]" type="submit">Find a Song</button>
+            </form>
+
+            <div class="mt-6 flex flex-wrap justify-center gap-3">
+                <a class="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-neon-pink to-orange-400 px-7 py-3 font-bold text-white shadow-[0_10px_30px_rgba(255,46,178,0.45)] transition duration-200 hover:-translate-y-0.5 hover:text-white" href="#now-on-stage">Browse Songs</a>
+                <a class="inline-flex items-center gap-2 rounded-full border border-white/55 bg-white/10 px-7 py-3 font-bold text-white backdrop-blur-md transition duration-200 hover:-translate-y-0.5 hover:text-white" href="#">Host a Party</a>
+            </div>
+
+            <div class="mt-10 flex h-11 items-end justify-center gap-1.5" aria-hidden="true">
+                <span class="h-2/5 w-1.5 animate-eq rounded-full bg-gradient-to-t from-neon-cyan to-neon-gold shadow-[0_0_12px_rgba(0,245,212,0.5)] [animation-delay:0s]"></span>
+                <span class="h-4/5 w-1.5 animate-eq rounded-full bg-gradient-to-t from-neon-cyan to-neon-gold shadow-[0_0_12px_rgba(0,245,212,0.5)] [animation-delay:0.15s]"></span>
+                <span class="h-3/5 w-1.5 animate-eq rounded-full bg-gradient-to-t from-neon-cyan to-neon-gold shadow-[0_0_12px_rgba(0,245,212,0.5)] [animation-delay:0.3s]"></span>
+                <span class="h-full w-1.5 animate-eq rounded-full bg-gradient-to-t from-neon-cyan to-neon-gold shadow-[0_0_12px_rgba(0,245,212,0.5)] [animation-delay:0.45s]"></span>
+                <span class="h-3/5 w-1.5 animate-eq rounded-full bg-gradient-to-t from-neon-cyan to-neon-gold shadow-[0_0_12px_rgba(0,245,212,0.5)] [animation-delay:0.2s]"></span>
+                <span class="h-4/5 w-1.5 animate-eq rounded-full bg-gradient-to-t from-neon-cyan to-neon-gold shadow-[0_0_12px_rgba(0,245,212,0.5)] [animation-delay:0.35s]"></span>
+                <span class="h-2/5 w-1.5 animate-eq rounded-full bg-gradient-to-t from-neon-cyan to-neon-gold shadow-[0_0_12px_rgba(0,245,212,0.5)] [animation-delay:0.1s]"></span>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative z-10 px-4 pb-16 sm:px-6 lg:px-8" id="now-on-stage">
+        <div class="mx-auto max-w-7xl">
+            <h2 class="text-gradient-section mb-8 text-3xl font-extrabold sm:text-4xl">Now on Stage</h2>
+
+            <div class="grid gap-6 md:grid-cols-3">
+                <article class="group overflow-hidden rounded-2xl border border-white/25 bg-stage-900/55 shadow-[0_18px_40px_rgba(10,3,28,0.35)] backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(10,3,28,0.5)]">
+                    <div class="karaoke-cover-1 grid h-40 place-items-center">
+                        <span class="grid h-14 w-14 place-items-center rounded-full bg-white/90 text-stage-900 shadow-[0_10px_24px_rgba(0,0,0,0.25)] transition duration-200 group-hover:scale-110" aria-hidden="true">
+                            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-extrabold text-white">Neon Nights</h3>
+                        <p class="mt-1 text-sm text-violet-200/85">The Midnight Echoes · 3:42</p>
+                        <span class="mt-3 inline-block rounded-full border border-white/25 bg-gradient-to-r from-neon-cyan/30 to-neon-pink/40 px-3 py-1 text-xs font-bold text-white">Pop · Duet</span>
+                    </div>
+                </article>
+
+                <article class="group overflow-hidden rounded-2xl border border-white/25 bg-stage-900/55 shadow-[0_18px_40px_rgba(10,3,28,0.35)] backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(10,3,28,0.5)]">
+                    <div class="karaoke-cover-2 grid h-40 place-items-center">
+                        <span class="grid h-14 w-14 place-items-center rounded-full bg-white/90 text-stage-900 shadow-[0_10px_24px_rgba(0,0,0,0.25)] transition duration-200 group-hover:scale-110" aria-hidden="true">
+                            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-extrabold text-white">Spotlight Heart</h3>
+                        <p class="mt-1 text-sm text-violet-200/85">Velvet &amp; The Stars · 4:05</p>
+                        <span class="mt-3 inline-block rounded-full border border-white/25 bg-gradient-to-r from-neon-cyan/30 to-neon-pink/40 px-3 py-1 text-xs font-bold text-white">Ballad · Solo</span>
+                    </div>
+                </article>
+
+                <article class="group overflow-hidden rounded-2xl border border-white/25 bg-stage-900/55 shadow-[0_18px_40px_rgba(10,3,28,0.35)] backdrop-blur-xl transition duration-300 hover:-translate-y-2 hover:shadow-[0_24px_50px_rgba(10,3,28,0.5)]">
+                    <div class="karaoke-cover-3 grid h-40 place-items-center">
+                        <span class="grid h-14 w-14 place-items-center rounded-full bg-white/90 text-stage-900 shadow-[0_10px_24px_rgba(0,0,0,0.25)] transition duration-200 group-hover:scale-110" aria-hidden="true">
+                            <svg class="h-6 w-6" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z" /></svg>
+                        </span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-extrabold text-white">Electric Encore</h3>
+                        <p class="mt-1 text-sm text-violet-200/85">Pulse Division · 3:18</p>
+                        <span class="mt-3 inline-block rounded-full border border-white/25 bg-gradient-to-r from-neon-cyan/30 to-neon-pink/40 px-3 py-1 text-xs font-bold text-white">Dance · Group</span>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+</div>

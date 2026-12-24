@@ -1,0 +1,71 @@
+﻿@{
+    var controller = ViewContext.RouteData.Values["controller"]?.ToString();
+    var action = ViewContext.RouteData.Values["action"]?.ToString();
+    var homeActive = controller == "Home" && action == "Index";
+    var privacyActive = controller == "Home" && action == "Privacy";
+    var navLinkBase = "rounded-full px-4 py-2 text-sm font-semibold transition";
+    var navLinkActive = "bg-gradient-to-r from-neon-cyan/25 to-neon-pink/30 text-white shadow-sm ring-1 ring-white/25";
+    var navLinkIdle = "text-violet-100/80 hover:bg-white/10 hover:text-white";
+}
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - karaoke</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body class="flex min-h-full flex-col bg-stage-950 text-white selection:bg-neon-pink/40">
+    <header class="sticky top-0 z-50 border-b border-white/10 bg-stage-950/80 backdrop-blur-xl">
+        <nav class="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8" aria-label="Main navigation">
+            <a class="group flex items-center gap-3" asp-area="" asp-controller="Home" asp-action="Index">
+                <span class="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-neon-cyan via-violet-500 to-neon-pink shadow-lg shadow-neon-pink/30 transition-transform duration-300 group-hover:scale-105">
+                    <svg class="h-5 w-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="9" y="2" width="6" height="12" rx="3" />
+                        <path d="M5 10a7 7 0 0 0 14 0" />
+                        <path d="M12 17v5" />
+                        <path d="M8 22h8" />
+                    </svg>
+                </span>
+                <span class="bg-gradient-to-r from-neon-cyan via-fuchsia-300 to-neon-pink bg-clip-text text-xl font-black tracking-tight text-transparent">karaoke</span>
+            </a>
+
+            <div class="hidden items-center gap-2 md:flex">
+                <a class="@navLinkBase @(homeActive ? navLinkActive : navLinkIdle)" aria-current="@(homeActive ? "page" : null)" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                <a class="@navLinkBase @(privacyActive ? navLinkActive : navLinkIdle)" aria-current="@(privacyActive ? "page" : null)" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+
+            <a class="hidden rounded-full bg-gradient-to-r from-neon-pink to-orange-400 px-5 py-2 text-sm font-bold text-white shadow-lg shadow-neon-pink/30 transition duration-200 hover:-translate-y-0.5 hover:shadow-neon-pink/50 md:inline-flex" asp-area="" asp-controller="Home" asp-action="Index">Sing Now</a>
+
+            <button id="nav-toggle" type="button" class="inline-flex items-center justify-center rounded-xl border border-white/20 p-2 text-white transition hover:bg-white/10 md:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation">
+                <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <path d="M4 7h16M4 12h16M4 17h16" />
+                </svg>
+            </button>
+        </nav>
+
+        <div id="mobile-menu" class="hidden border-t border-white/10 bg-stage-900/95 px-4 py-3 md:hidden">
+            <div class="flex flex-col gap-2">
+                <a class="@navLinkBase @(homeActive ? navLinkActive : navLinkIdle)" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                <a class="@navLinkBase @(privacyActive ? navLinkActive : navLinkIdle)" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+            </div>
+        </div>
+    </header>
+
+    <main role="main" class="flex-1">
+        @RenderBody()
+    </main>
+
+    <footer class="border-t border-white/10 bg-gradient-to-r from-stage-950 via-stage-800 to-stage-950">
+        <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-6 text-sm text-violet-200/75 sm:flex-row sm:px-6 lg:px-8">
+            <p>&copy; 2026 - <span class="font-bold text-white">karaoke</span> · Every voice deserves a spotlight.</p>
+            <a class="font-semibold text-fuchsia-300 transition hover:text-white" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
