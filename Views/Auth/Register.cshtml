@@ -1,0 +1,60 @@
+@model RegisterViewModel
+@{
+    ViewData["Title"] = "Register";
+}
+
+<div class="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-32 sm:px-6">
+    <div class="w-full max-w-md rounded-3xl border border-white/25 bg-white/10 p-8 shadow-[0_24px_60px_rgba(10,3,28,0.45)] backdrop-blur-xl sm:p-10">
+        <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-neon-cyan via-violet-500 to-neon-pink shadow-lg shadow-neon-pink/30">
+            <svg class="h-7 w-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                <circle cx="9" cy="7" r="4" />
+                <path d="M19 8v6M22 11h-6" />
+            </svg>
+        </div>
+
+        <h1 class="text-gradient-title mt-6 text-center text-3xl font-black tracking-tight">Join the Stage</h1>
+        <p class="mt-2 text-center text-sm text-violet-100/80">Create your singer account and start belting it out.</p>
+
+        <div asp-validation-summary="All" class="empty:hidden mt-5 rounded-2xl border border-rose-400/40 bg-rose-500/15 px-4 py-3 text-sm text-rose-100"></div>
+
+        <form asp-action="Register" asp-controller="Auth" method="post" class="mt-6 space-y-4">
+            <div>
+                <label asp-for="DisplayName" class="mb-2 block text-sm font-semibold text-violet-100"></label>
+                <input asp-for="DisplayName" autocomplete="name" class="w-full rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-white placeholder:text-white/50 focus:border-neon-cyan focus:outline-none" placeholder="Stage name" />
+                <span asp-validation-for="DisplayName" class="mt-1 block text-xs text-rose-200"></span>
+            </div>
+
+            <div>
+                <label asp-for="UserName" class="mb-2 block text-sm font-semibold text-violet-100"></label>
+                <input asp-for="UserName" autocomplete="username" class="w-full rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-white placeholder:text-white/50 focus:border-neon-cyan focus:outline-none" placeholder="Username" />
+                <span asp-validation-for="UserName" class="mt-1 block text-xs text-rose-200"></span>
+            </div>
+
+            <div>
+                <label asp-for="Email" class="mb-2 block text-sm font-semibold text-violet-100"></label>
+                <input asp-for="Email" autocomplete="email" class="w-full rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-white placeholder:text-white/50 focus:border-neon-cyan focus:outline-none" placeholder="you@example.com" />
+                <span asp-validation-for="Email" class="mt-1 block text-xs text-rose-200"></span>
+            </div>
+
+            <div>
+                <label asp-for="Password" class="mb-2 block text-sm font-semibold text-violet-100"></label>
+                <input asp-for="Password" autocomplete="new-password" class="w-full rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-white placeholder:text-white/50 focus:border-neon-cyan focus:outline-none" placeholder="At least 6 characters" />
+                <span asp-validation-for="Password" class="mt-1 block text-xs text-rose-200"></span>
+            </div>
+
+            <div>
+                <label asp-for="ConfirmPassword" class="mb-2 block text-sm font-semibold text-violet-100"></label>
+                <input asp-for="ConfirmPassword" autocomplete="new-password" class="w-full rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-white placeholder:text-white/50 focus:border-neon-cyan focus:outline-none" placeholder="Repeat your password" />
+                <span asp-validation-for="ConfirmPassword" class="mt-1 block text-xs text-rose-200"></span>
+            </div>
+
+            <button type="submit" class="w-full rounded-full bg-gradient-to-r from-neon-cyan to-neon-gold py-3 font-bold text-stage-950 shadow-[0_10px_30px_rgba(0,245,212,0.35)] transition duration-200 hover:-translate-y-0.5">Create Account</button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-violet-100/80">
+            Already have an account?
+            <a asp-action="Login" asp-controller="Auth" class="font-bold text-neon-cyan hover:text-white">Sign in</a>
+        </p>
+    </div>
+</div>

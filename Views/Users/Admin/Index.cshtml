@@ -1,0 +1,71 @@
+@model AdminDashboardViewModel
+@{
+    ViewData["Title"] = "Admin Dashboard";
+    var displayName = User.FindFirst("DisplayName")?.Value ?? User.Identity?.Name ?? "Admin";
+}
+
+<div class="relative isolate min-h-screen overflow-hidden px-4 py-32 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <span class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-neon-cyan">Admin Console</span>
+                <h1 class="text-gradient-title mt-4 text-4xl font-black tracking-tight sm:text-5xl">Admin Dashboard</h1>
+                <p class="mt-2 text-violet-100/80">Welcome back, @displayName. Manage your KaraOkii stage and singers.</p>
+            </div>
+            <span class="rounded-full border border-white/30 bg-gradient-to-r from-neon-cyan/25 to-neon-pink/30 px-4 py-2 text-sm font-bold text-white">admin</span>
+        </div>
+
+        <div class="mt-10 grid gap-5 sm:grid-cols-3">
+            <div class="rounded-3xl border border-white/25 bg-white/10 p-6 shadow-[0_18px_45px_rgba(10,3,28,0.3)] backdrop-blur-xl">
+                <p class="text-sm font-semibold uppercase tracking-wider text-violet-200/75">Total Accounts</p>
+                <p class="mt-3 text-4xl font-black text-white">@Model.TotalUsers</p>
+            </div>
+            <div class="rounded-3xl border border-white/25 bg-white/10 p-6 shadow-[0_18px_45px_rgba(10,3,28,0.3)] backdrop-blur-xl">
+                <p class="text-sm font-semibold uppercase tracking-wider text-violet-200/75">Registered Singers</p>
+                <p class="mt-3 text-4xl font-black text-neon-cyan">@Model.TotalSingers</p>
+            </div>
+            <div class="rounded-3xl border border-white/25 bg-white/10 p-6 shadow-[0_18px_45px_rgba(10,3,28,0.3)] backdrop-blur-xl">
+                <p class="text-sm font-semibold uppercase tracking-wider text-violet-200/75">Active Roles</p>
+                <p class="mt-3 text-2xl font-black text-white">admin <span class="text-white/40">·</span> <span class="text-fuchsia-200">singer</span></p>
+            </div>
+        </div>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+            <a asp-controller="Home" asp-action="Index" class="inline-flex rounded-full bg-gradient-to-r from-neon-pink to-orange-400 px-6 py-2.5 text-sm font-bold text-white shadow-[0_10px_30px_rgba(255,46,178,0.4)] transition hover:-translate-y-0.5">View Stage</a>
+            <a href="#" class="inline-flex rounded-full border border-white/30 bg-white/10 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-white/20">Manage Songs</a>
+            <a href="#" class="inline-flex rounded-full border border-white/30 bg-white/10 px-6 py-2.5 text-sm font-bold text-white transition hover:bg-white/20">Manage Users</a>
+        </div>
+
+        <section class="mt-10 rounded-3xl border border-white/25 bg-white/10 p-6 shadow-[0_18px_45px_rgba(10,3,28,0.3)] backdrop-blur-xl sm:p-8">
+            <h2 class="text-2xl font-extrabold text-white">Registered Singers</h2>
+            @if (Model.Singers.Count == 0)
+            {
+                <p class="mt-5 text-sm text-violet-100/75">No singers have registered yet.</p>
+            }
+            else
+            {
+                <div class="mt-6 overflow-x-auto">
+                    <table class="w-full text-left text-sm">
+                        <thead>
+                            <tr class="border-b border-white/20 text-xs uppercase tracking-wider text-violet-200/75">
+                                <th class="pb-3 pr-4">Display Name</th>
+                                <th class="pb-3 pr-4">Username</th>
+                                <th class="pb-3">Email</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var singer in Model.Singers)
+                            {
+                                <tr class="border-b border-white/10 last:border-0">
+                                    <td class="py-3 pr-4 font-semibold text-white">@singer.DisplayName</td>
+                                    <td class="py-3 pr-4 text-violet-100/85">@@@singer.UserName</td>
+                                    <td class="py-3 text-violet-100/85">@singer.Email</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+        </section>
+    </div>
+</div>

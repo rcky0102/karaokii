@@ -1,0 +1,52 @@
+@{
+    ViewData["Title"] = "Singer Dashboard";
+    var displayName = User.FindFirst("DisplayName")?.Value ?? User.Identity?.Name ?? "Singer";
+}
+
+<div class="relative isolate min-h-screen overflow-hidden px-4 py-32 sm:px-6">
+    <div class="mx-auto max-w-7xl">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <span class="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-3 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-neon-cyan">Singer Stage</span>
+                <h1 class="text-gradient-title mt-4 text-4xl font-black tracking-tight sm:text-5xl">Welcome, @displayName</h1>
+                <p class="mt-2 text-violet-100/80">Your spotlight is ready. Pick a song and own the mic.</p>
+            </div>
+            <span class="rounded-full border border-white/30 bg-gradient-to-r from-neon-cyan/25 to-neon-pink/30 px-4 py-2 text-sm font-bold text-white">singer</span>
+        </div>
+
+        <div class="mt-10 grid gap-6 md:grid-cols-3">
+            <div class="rounded-3xl border border-white/25 bg-white/10 p-7 shadow-[0_18px_45px_rgba(10,3,28,0.3)] backdrop-blur-xl">
+                <div class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-neon-cyan to-violet-500 text-xl font-black text-white">1</div>
+                <h2 class="mt-5 text-xl font-extrabold text-white">Browse the Catalog</h2>
+                <p class="mt-2 text-sm text-violet-100/80">Explore the featured tracks and find your next anthem.</p>
+                <a asp-controller="Home" asp-action="Index" asp-fragment="now-on-stage" class="mt-5 inline-flex rounded-full border border-white/30 bg-white/10 px-5 py-2 text-sm font-bold text-white transition hover:bg-white/20">Browse Songs</a>
+            </div>
+
+            <div class="rounded-3xl border border-white/25 bg-white/10 p-7 shadow-[0_18px_45px_rgba(10,3,28,0.3)] backdrop-blur-xl">
+                <div class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-violet-500 to-neon-pink text-xl font-black text-white">2</div>
+                <h2 class="mt-5 text-xl font-extrabold text-white">Build Your Setlist</h2>
+                <p class="mt-2 text-sm text-violet-100/80">Save your favorites and line up the perfect performance.</p>
+                <a href="#" class="mt-5 inline-flex rounded-full border border-white/30 bg-white/10 px-5 py-2 text-sm font-bold text-white transition hover:bg-white/20">My Setlist</a>
+            </div>
+
+            <div class="rounded-3xl border border-white/25 bg-white/10 p-7 shadow-[0_18px_45px_rgba(10,3,28,0.3)] backdrop-blur-xl">
+                <div class="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-neon-pink to-orange-400 text-xl font-black text-white">3</div>
+                <h2 class="mt-5 text-xl font-extrabold text-white">Take the Mic</h2>
+                <p class="mt-2 text-sm text-violet-100/80">Step up to the stage and sing it loud.</p>
+                <a asp-controller="Home" asp-action="Index" class="mt-5 inline-flex rounded-full bg-gradient-to-r from-neon-pink to-orange-400 px-5 py-2 text-sm font-bold text-white shadow-[0_10px_30px_rgba(255,46,178,0.4)] transition hover:-translate-y-0.5">Go to Stage</a>
+            </div>
+        </div>
+
+        <section class="mt-8 rounded-3xl border border-white/25 bg-white/10 p-7 shadow-[0_18px_45px_rgba(10,3,28,0.3)] backdrop-blur-xl">
+            <h2 class="text-2xl font-extrabold text-white">Now on Stage</h2>
+            <p class="mt-2 text-sm text-violet-100/80">Neon Nights · The Midnight Echoes — grab the mic when you're ready!</p>
+            <div class="mt-5 flex h-10 items-end gap-1.5" aria-hidden="true">
+                <span class="h-2/5 w-1.5 animate-eq rounded-full bg-gradient-to-t from-neon-cyan to-neon-gold [animation-delay:0s]"></span>
+                <span class="h-4/5 w-1.5 animate-eq rounded-full bg-gradient-to-t from-neon-cyan to-neon-gold [animation-delay:0.15s]"></span>
+                <span class="h-3/5 w-1.5 animate-eq rounded-full bg-gradient-to-t from-neon-cyan to-neon-gold [animation-delay:0.3s]"></span>
+                <span class="h-full w-1.5 animate-eq rounded-full bg-gradient-to-t from-neon-cyan to-neon-gold [animation-delay:0.45s]"></span>
+                <span class="h-3/5 w-1.5 animate-eq rounded-full bg-gradient-to-t from-neon-cyan to-neon-gold [animation-delay:0.2s]"></span>
+            </div>
+        </section>
+    </div>
+</div>

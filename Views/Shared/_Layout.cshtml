@@ -6,6 +6,9 @@
     var navLinkBase = "rounded-full px-4 py-2 text-sm font-semibold transition";
     var navLinkActive = "bg-gradient-to-r from-neon-cyan/25 to-neon-pink/30 text-white shadow-sm ring-1 ring-white/25";
     var navLinkIdle = "text-violet-100/80 hover:bg-white/10 hover:text-white";
+    var isAuthenticated = User.Identity?.IsAuthenticated == true;
+    var isAdmin = User.IsInRole("admin");
+    var displayName = User.FindFirst("DisplayName")?.Value ?? User.Identity?.Name ?? "Singer";
 }
 <!DOCTYPE html>
 <html lang="en" class="h-full">
@@ -36,7 +39,26 @@
                 <a class="@navLinkBase @(privacyActive ? navLinkActive : navLinkIdle)" aria-current="@(privacyActive ? "page" : null)" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
             </div>
 
-            <a class="hidden rounded-full bg-gradient-to-r from-neon-pink to-orange-400 px-5 py-2 text-sm font-bold text-white shadow-lg shadow-neon-pink/30 transition duration-200 hover:-translate-y-0.5 hover:shadow-neon-pink/50 md:inline-flex" asp-area="" asp-controller="Home" asp-action="Index">Sing Now</a>
+            @if (isAuthenticated)
+            {
+                <div class="hidden items-center gap-3 md:flex">
+                    <a class="@navLinkBase @(controller == (isAdmin ? "Admin" : "Singer") ? navLinkActive : navLinkIdle)" asp-controller="@(isAdmin ? "Admin" : "Singer")" asp-action="Index">Dashboard</a>
+                    <span class="inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3 py-1.5 text-sm font-semibold text-white">
+                        <span>@displayName</span>
+                        <span class="rounded-full bg-gradient-to-r from-neon-cyan/40 to-neon-pink/40 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">@(isAdmin ? "admin" : "singer")</span>
+                    </span>
+                    <form asp-action="Logout" asp-controller="Auth" method="post">
+                        <button type="submit" class="rounded-full border border-white/30 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/15">Log Out</button>
+                    </form>
+                </div>
+            }
+            else
+            {
+                <div class="hidden items-center gap-2 md:flex">
+                    <a class="@navLinkBase @(controller == "Auth" && action == "Login" ? navLinkActive : navLinkIdle)" asp-action="Login" asp-controller="Auth">Log In</a>
+                    <a class="rounded-full bg-gradient-to-r from-neon-pink to-orange-400 px-5 py-2 text-sm font-bold text-white shadow-lg shadow-neon-pink/30 transition duration-200 hover:-translate-y-0.5 hover:shadow-neon-pink/50" asp-action="Register" asp-controller="Auth">Sign Up</a>
+                </div>
+            }
 
             <button id="nav-toggle" type="button" class="inline-flex items-center justify-center rounded-full border border-white/20 p-2 text-white transition hover:bg-white/10 md:hidden" aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle navigation">
                 <svg class="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -49,6 +71,22 @@
             <div class="flex flex-col gap-2">
                 <a class="@navLinkBase @(homeActive ? navLinkActive : navLinkIdle)" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                 <a class="@navLinkBase @(privacyActive ? navLinkActive : navLinkIdle)" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
+                @if (isAuthenticated)
+                {
+                    <a class="@navLinkBase @(controller == (isAdmin ? "Admin" : "Singer") ? navLinkActive : navLinkIdle)" asp-controller="@(isAdmin ? "Admin" : "Singer")" asp-action="Index">Dashboard</a>
+                    <div class="flex items-center justify-between px-4 py-2 text-sm font-semibold text-white">
+                        <span>@displayName</span>
+                        <span class="rounded-full bg-gradient-to-r from-neon-cyan/40 to-neon-pink/40 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider">@(isAdmin ? "admin" : "singer")</span>
+                    </div>
+                    <form asp-action="Logout" asp-controller="Auth" method="post">
+                        <button type="submit" class="w-full rounded-full border border-white/30 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/15">Log Out</button>
+                    </form>
+                }
+                else
+                {
+                    <a class="@navLinkBase @(controller == "Auth" && action == "Login" ? navLinkActive : navLinkIdle)" asp-action="Login" asp-controller="Auth">Log In</a>
+                    <a class="rounded-full bg-gradient-to-r from-neon-pink to-orange-400 px-4 py-2 text-center text-sm font-bold text-white" asp-action="Register" asp-controller="Auth">Sign Up</a>
+                }
             </div>
         </div>
     </header>

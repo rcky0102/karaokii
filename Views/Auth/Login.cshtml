@@ -1,0 +1,48 @@
+@model LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+
+<div class="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-32 sm:px-6">
+    <div class="w-full max-w-md rounded-3xl border border-white/25 bg-white/10 p-8 shadow-[0_24px_60px_rgba(10,3,28,0.45)] backdrop-blur-xl sm:p-10">
+        <div class="mx-auto grid h-14 w-14 place-items-center rounded-full bg-gradient-to-br from-neon-cyan via-violet-500 to-neon-pink shadow-lg shadow-neon-pink/30">
+            <svg class="h-7 w-7 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="12" rx="3" />
+                <path d="M5 10a7 7 0 0 0 14 0" />
+                <path d="M12 17v5" />
+                <path d="M8 22h8" />
+            </svg>
+        </div>
+
+        <h1 class="text-gradient-title mt-6 text-center text-3xl font-black tracking-tight">Welcome Back</h1>
+        <p class="mt-2 text-center text-sm text-violet-100/80">Sign in to take the stage at KaraOkii.</p>
+
+        <div asp-validation-summary="All" class="empty:hidden mt-5 rounded-2xl border border-rose-400/40 bg-rose-500/15 px-4 py-3 text-sm text-rose-100"></div>
+
+        <form asp-action="Login" asp-controller="Auth" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="mt-6 space-y-5">
+            <div>
+                <label asp-for="EmailOrUserName" class="mb-2 block text-sm font-semibold text-violet-100"></label>
+                <input asp-for="EmailOrUserName" autocomplete="username" class="w-full rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-white placeholder:text-white/50 focus:border-neon-cyan focus:outline-none" placeholder="admin or you@example.com" />
+                <span asp-validation-for="EmailOrUserName" class="mt-1 block text-xs text-rose-200"></span>
+            </div>
+
+            <div>
+                <label asp-for="Password" class="mb-2 block text-sm font-semibold text-violet-100"></label>
+                <input asp-for="Password" autocomplete="current-password" class="w-full rounded-2xl border border-white/25 bg-white/10 px-4 py-3 text-white placeholder:text-white/50 focus:border-neon-cyan focus:outline-none" placeholder="Your password" />
+                <span asp-validation-for="Password" class="mt-1 block text-xs text-rose-200"></span>
+            </div>
+
+            <div class="flex items-center gap-2 text-sm text-violet-100/85">
+                <input asp-for="RememberMe" class="h-4 w-4 rounded border-white/30 bg-white/10 accent-fuchsia-400" />
+                <label asp-for="RememberMe"></label>
+            </div>
+
+            <button type="submit" class="w-full rounded-full bg-gradient-to-r from-neon-pink to-orange-400 py-3 font-bold text-white shadow-[0_10px_30px_rgba(255,46,178,0.45)] transition duration-200 hover:-translate-y-0.5">Sign In</button>
+        </form>
+
+        <p class="mt-6 text-center text-sm text-violet-100/80">
+            New to KaraOkii?
+            <a asp-action="Register" asp-controller="Auth" class="font-bold text-neon-cyan hover:text-white">Create an account</a>
+        </p>
+    </div>
+</div>
