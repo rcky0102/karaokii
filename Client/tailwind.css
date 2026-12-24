@@ -53,29 +53,28 @@
     }
 
     body {
-        @apply bg-stage-950 text-white antialiased;
-    }
-}
-
-@layer components {
-    .bg-karaoke-stage {
-        position: relative;
-        overflow: hidden;
+        @apply text-white antialiased;
+        background-color: #0a0618;
         background-image: linear-gradient(135deg, #120626 0%, #2a0a4e 28%, #6a0f6b 55%, #c4187a 78%, #ff5e8a 100%);
         background-size: 300% 300%;
+        background-attachment: fixed;
+        animation: gradient-shift 14s ease infinite;
     }
 
-    .bg-karaoke-stage::before {
+    body::before {
         content: "";
-        position: absolute;
+        position: fixed;
         inset: 0;
+        z-index: 0;
         background:
             radial-gradient(circle at 18% 12%, rgba(0, 229, 255, 0.28), transparent 36%),
             radial-gradient(circle at 82% 18%, rgba(255, 92, 214, 0.32), transparent 38%),
             radial-gradient(circle at 50% 90%, rgba(255, 202, 40, 0.18), transparent 45%);
         pointer-events: none;
     }
+}
 
+@layer components {
     .text-gradient-title {
         background-image: linear-gradient(90deg, #ffffff 0%, #8ef9ff 25%, #ffb3f0 55%, #ffe47a 80%, #ffffff 100%);
         background-size: 220% auto;

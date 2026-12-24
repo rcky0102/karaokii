@@ -107,4 +107,5 @@ C:\Users\Asus\AppData\Local\Temp\opencode\karaoke-build\karaoke.deps.json
 C:\Users\Asus\AppData\Local\Temp\opencode\karaoke-build\karaoke.runtimeconfig.json
 C:\Users\Asus\AppData\Local\Temp\opencode\karaoke-build\karaoke.dll
 C:\Users\Asus\AppData\Local\Temp\opencode\karaoke-build\karaoke.pdb
-C:\dotnet\karaoke\obj\Debug\net10.0\compressed\ko830n9k7s-{0}-5lj5iv5u0p-5lj5iv5u0p.gz
+C:\dotnet\karaoke\obj\Debug\net10.0\karaoke.sourcelink.json
+C:\dotnet\karaoke\obj\Debug\net10.0\compressed\ko830n9k7s-{0}-m6e96l1vmu-m6e96l1vmu.gz
