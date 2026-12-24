@@ -12,8 +12,6 @@
     --animate-gradient-shift: gradient-shift 14s ease infinite;
     --animate-shimmer: shimmer 7s linear infinite;
     --animate-float: float 4s ease-in-out infinite;
-    --animate-sweep-left: sweep-left 9s ease-in-out infinite alternate;
-    --animate-sweep-right: sweep-right 11s ease-in-out infinite alternate;
     --animate-eq: eq 1.1s ease-in-out infinite alternate;
 }
 
@@ -32,16 +30,6 @@
     50% { transform: translateY(-8px); }
 }
 
-@keyframes sweep-left {
-    from { transform: rotate(12deg); }
-    to { transform: rotate(32deg); }
-}
-
-@keyframes sweep-right {
-    from { transform: rotate(-12deg); }
-    to { transform: rotate(-32deg); }
-}
-
 @keyframes eq {
     from { transform: scaleY(0.35); }
     to { transform: scaleY(1); }
@@ -50,27 +38,34 @@
 @layer base {
     html {
         scroll-behavior: smooth;
+        background-color: #0a0618;
     }
 
     body {
         @apply text-white antialiased;
         background-color: #0a0618;
-        background-image: linear-gradient(135deg, #120626 0%, #2a0a4e 28%, #6a0f6b 55%, #c4187a 78%, #ff5e8a 100%);
-        background-size: 300% 300%;
-        background-attachment: fixed;
-        animation: gradient-shift 14s ease infinite;
+    }
+
+    body::before,
+    body::after {
+        content: "";
+        position: fixed;
+        inset: -2px;
+        z-index: 0;
+        pointer-events: none;
     }
 
     body::before {
-        content: "";
-        position: fixed;
-        inset: 0;
-        z-index: 0;
+        background-image: linear-gradient(135deg, #120626 0%, #2a0a4e 20%, #6a0f6b 40%, #c4187a 60%, #ff5e8a 80%, #120626 100%);
+        background-size: 200% 200%;
+        animation: gradient-shift 14s ease infinite;
+    }
+
+    body::after {
         background:
             radial-gradient(circle at 18% 12%, rgba(0, 229, 255, 0.28), transparent 36%),
             radial-gradient(circle at 82% 18%, rgba(255, 92, 214, 0.32), transparent 38%),
             radial-gradient(circle at 50% 90%, rgba(255, 202, 40, 0.18), transparent 45%);
-        pointer-events: none;
     }
 }
 
@@ -99,18 +94,6 @@
         background-clip: text;
         color: transparent;
         -webkit-text-fill-color: transparent;
-    }
-
-    .karaoke-spotlight {
-        position: absolute;
-        top: -22%;
-        width: 34vw;
-        height: 90vh;
-        background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0));
-        filter: blur(30px);
-        transform-origin: top center;
-        pointer-events: none;
-        opacity: 0.55;
     }
 
     .karaoke-cover-1 {

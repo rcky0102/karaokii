@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("karaoke")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+91a256c899964e5069a11c1183e837d07444746b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9f344ab7176e276b785c0ffdd2d6629dcbcf405f")]
 [assembly: System.Reflection.AssemblyProductAttribute("karaoke")]
 [assembly: System.Reflection.AssemblyTitleAttribute("karaoke")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

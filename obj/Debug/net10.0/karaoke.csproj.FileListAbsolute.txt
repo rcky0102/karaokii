@@ -108,4 +108,4 @@ C:\Users\Asus\AppData\Local\Temp\opencode\karaoke-build\karaoke.runtimeconfig.js
 C:\Users\Asus\AppData\Local\Temp\opencode\karaoke-build\karaoke.dll
 C:\Users\Asus\AppData\Local\Temp\opencode\karaoke-build\karaoke.pdb
 C:\dotnet\karaoke\obj\Debug\net10.0\karaoke.sourcelink.json
-C:\dotnet\karaoke\obj\Debug\net10.0\compressed\ko830n9k7s-{0}-m6e96l1vmu-m6e96l1vmu.gz
+C:\dotnet\karaoke\obj\Debug\net10.0\compressed\ko830n9k7s-{0}-wgetvhdx58-wgetvhdx58.gz
